@@ -1,5 +1,6 @@
 import 'package:cinemapedia_220385/domain/entities/movie.dart';
 import 'package:cinemapedia_220385/domain/entities/movie_detail.dart';
+import 'package:cinemapedia_220385/domain/entities/cast.dart';
 // Importación  del archivo donde está definida la clase Movie, que representa el modelo de las películas que se traerán del api
 
 /*
@@ -18,4 +19,5 @@ abstract class MoviesDatasource {
   Future<List<Movie>> getTopRated({int page = 1});
   Future<List<Movie>> getMexicanMovies({int page = 1});
   Future<MovieDetail> getMovieDetail(int movieId);
+  Future<List<Cast>> getMovieCredits(int movieId);
 }

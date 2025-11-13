@@ -5,6 +5,7 @@ import 'package:cinemapedia_220385/domain/entities/movie.dart';
 import 'package:cinemapedia_220385/domain/repositories/movies_repository.dart';
 // Importación del archivo que define la interfaz del repositorio (una clase abstracta con el método getNowPlaying, que la capa de dominio usa para obtener datos sin preocuparse de dónde vienen.
 import 'package:cinemapedia_220385/domain/entities/movie_detail.dart';
+import 'package:cinemapedia_220385/domain/entities/cast.dart';
 
 /*
  Se importan los contratos y modelos del dominio para poder implementarlos en esta clase.
@@ -48,5 +49,10 @@ class MovieRepositoryImpl extends MoviesRepository {
   @override
   Future<MovieDetail> getMovieDetail(int movieId) {
     return datasource.getMovieDetail(movieId);
+  }
+
+  @override
+  Future<List<Cast>> getMovieCredits(int movieId) {
+    return datasource.getMovieCredits(movieId);
   }
 }

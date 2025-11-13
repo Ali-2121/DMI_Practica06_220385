@@ -1,5 +1,6 @@
 import 'package:cinemapedia_220385/domain/entities/movie.dart';
 import 'package:cinemapedia_220385/domain/entities/movie_detail.dart';
+import 'package:cinemapedia_220385/domain/entities/cast.dart';
 
 // Este archivo define una clase abstracta llamada MoviesRepository, que pertenece a la capa de dominio (domain) que es la capa de dominio, donde se definen los modelos puros
 
@@ -13,4 +14,5 @@ abstract class MoviesRepository {
   Future<List<Movie>> getTopRated({int page = 1});
   Future<List<Movie>> getMexicanMovies({int page = 1});
   Future<MovieDetail> getMovieDetail(int movieId);
+  Future<List<Cast>> getMovieCredits(int movieId);
 }
