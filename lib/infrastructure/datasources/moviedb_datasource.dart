@@ -11,6 +11,9 @@ import 'package:cinemapedia_220385/infrastructure/models/moviedb/moviedb_respons
 // Importación del archivo que tiene el modelo que representa la respuesta JSON de la API de TMDB.
 import 'package:cinemapedia_220385/domain/entities/movie.dart';
 // Importación del archivo que tiene el modelo de película
+import 'package:cinemapedia_220385/infrastructure/models/moviedb/movie_detail_moviedb.dart';
+import 'package:cinemapedia_220385/infrastructure/mappers/movie_detail_mapper.dart';
+import 'package:cinemapedia_220385/domain/entities/movie_detail.dart';
 
 
 // Creación de clase llamada MoviedbDatasource que implementa el contrato de MoviesDatasource.
@@ -156,5 +159,14 @@ class MoviedbDatasource extends MoviesDatasource {
 
     return movies;
     // El método devuelve una lista limpia de Movie, lista para ser usada por el repositorio 
+  }
+
+  @override
+  Future<MovieDetail> getMovieDetail(int movieId) async {
+    final response = await dio.get('/movie/$movieId');
+    
+    final movieDetailMovieDB = MovieDetailMovieDB.fromJson(response.data);
+    
+    return MovieDetailMapper.movieDetailDBToEntity(movieDetailMovieDB);
   }
 }
